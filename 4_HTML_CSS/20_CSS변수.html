@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS변수</title>
+    <style>
+        @font-face {
+            font-family: 'SchoolSafetyRoundedSmile';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+            font-weight: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'SchoolSafetyRoundedSmile';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        :root {
+            --main-color: #3498db;
+            --sub-color: #2ecc71;
+            --base-padding: 20px;
+            --title-size: 24px;
+        }
+
+        body{
+            font-family: 'SchoolSafetyRoundedSmile';
+            margin: 40px;
+        }
+
+        .box{
+            border: 2px solid var(--main-color);
+            padding: var(--base-padding);
+            margin-bottom: 20px;
+        }
+
+        h1{
+            font-size: var(--title-size);
+            color: var(--main-color);
+        }
+
+        p{
+            color: var(--sub-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 
+        변수
+        - 자주 사용하는 스타일 값을 이름으로 정의해두고 필요할 때마다 재사용할 수 있게 해주는 기능
+        - --변수이름 형태로 선언하고 var() 함수로 불러옴
+        - 전역변수로 사용
+        :root{
+            --main-color: #1234db;
+            --font-size-base: 15px;
+            --spacing: 20px; 
+        }
+
+        body{
+            background-color: var(--main-color);
+            font-size: var(--font-size-base);
+        }
+
+        - 기본값 설정도 가눙(변수가 없을 때)
+        color: var(--sub-color, black);
+
+        - 범위별 변수 -> 보통 @midea에서 사용하긴 함
+        .card{
+            --card-padding: 12px;
+            padding: var(--card-padding);
+        }
+    -->
+
+    <div class="box">
+        <h1>CSS 변수 예제</h1>
+        <p>
+            이 예제는 CSS 변수를 사용해 색상과 여백을 관리합니다.
+        </p>
+    </div>
+
+</body>
+
+</html>

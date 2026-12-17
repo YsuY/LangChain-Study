@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0 auto;
+            padding: 0;
+        }
+        .전체{
+            width: 900;
+            margin: 10px;
+            border: 2px solid #632323;
+        }
+        header, footer{
+            border: 2px solid #632323;
+            margin: 10;
+            padding: 10;
+        }
+        main{
+            border: 2px solid #632323;
+            margin: 10px;
+            padding: 20;
+        }
+        .left{
+            float: left;
+            width: 33.3%;
+            border: 2px solid #632323;
+            padding: 10px
+        }
+        .mid{
+            float: left;
+            width: 33.3%;
+            border: 2px solid #632323;
+            padding: 10px;
+        }
+        .right{
+            float: left;
+            width: 33.3%;
+            border: 2px solid #632323;
+            padding: 10px;
+        }
+        .clear{
+            clear: both;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="전체">
+        <header>
+            머릿말
+        </header>
+        <main>
+            <section class="left">
+                <p>첫번째 영역</p>
+            </section>
+            <section class="mid">
+                <p>두번째 영역</p>
+            </section>
+            <section class="right">
+                <p>세번째 영역</p>
+            </section>
+           <div class="clear"></div>
+        </main>
+        <footer>
+            마무리
+        </footer>
+    </div>
+</body>
+
+</html>

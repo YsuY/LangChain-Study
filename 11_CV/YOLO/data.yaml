@@ -1,0 +1,5 @@
+names:
+  0: logo
+  1: text
+path: .
+train: train.txt

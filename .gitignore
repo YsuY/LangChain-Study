@@ -1,0 +1,137 @@
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# =========================
+# 가상환경
+# =========================
+venv/
+.venv/
+env/
+.conda/
+
+# =========================
+# API Key 및 보안 정보
+# =========================
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+service_account.json
+*.pem
+*.key
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# IDE 및 에디터
+# =========================
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# 운영체제
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# 데이터셋
+# =========================
+data/
+dataset/
+datasets/
+raw_data/
+download/
+downloads/
+
+# =========================
+# AI 모델 및 가중치
+# =========================
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+*.gguf
+*.tflite
+
+# =========================
+# 학습 결과 및 로그
+# =========================
+checkpoints/
+weights/
+runs/
+wandb/
+lightning_logs/
+tensorboard/
+logs/
+*.log
+
+# =========================
+# 벡터 DB 및 로컬 DB
+# =========================
+chroma_db/
+faiss_index/
+*.faiss
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# 압축 파일
+# =========================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# =========================
+# Node.js / 웹 개발
+# =========================
+node_modules/
+.next/
+.nuxt/
+coverage/
+
+
+
+# 개인 자료 제외
+/취업/
+/스터디/
+/test/
+/Git/
+/AI_app/
+
+
+# 대용량 FastText 모델
+/12_NLP/fasttext.bin
+
+# Gradio 임시 파일 및 업로드 데이터
+/14_AGENT/gradio_temp/
+/14_AGENT/uploads/
+/14_AGENT/sample.wav
+
+# 대용량 상권 데이터
+/2_DataAnalysis/소상공인시장진흥공단_상가(상권)정보/소상공인시장진흥공단_상가(상권)정보_경기_202603.csv

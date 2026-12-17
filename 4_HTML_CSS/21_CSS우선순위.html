@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 우선순위 체크 예제</title>
+    <style>
+    p {
+      color: blue;
+    }
+
+    .text {
+      color: green;
+    }
+
+    #target {
+      color: red;
+    }
+
+    .text {
+      color: purple;
+    }
+
+    .force {
+      color: orange !important;
+    }
+  </style>
+</head>
+<body>
+
+    <!-- 
+        순서 : !important ->인라인 스타일 -> 아이디 -> 클래스/속성/가상 클래스 -> 태그/가상 요소
+        - 동일시 나중에 선언된 규칙 적용
+    -->
+
+    <h2>CSS 우선순위 확인</h2>
+
+  <p id="target" class="text">1번, 빨강- 아이디 우선
+  </p>
+
+  <p id="target" class="text force">2번, 주황 - 임폴턴트 우선
+
+  </p>
+
+  <p id="target" class="text force" style="color: black;">3번, 주황-  임폴턴트 우선
+
+  </p>
+
+  <p id="target" class="text" style="color: black;">4번, 검정 - 인라인 우선
+
+  </p>
+</body>
+</html>

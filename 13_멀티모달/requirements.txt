@@ -1,0 +1,4 @@
+# 필요한 라이브러리
+# Python 2.5.2이상의 버전을 사용해야 함
+# 설치 시 python -m pip install -r requirements.txt
+pygame>=2.5.2

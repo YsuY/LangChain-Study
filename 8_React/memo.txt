@@ -1,0 +1,180 @@
+리액트
+- UI를 구성하기 위한 자바스크립트 라이브러리
+- node.js가 설치되어있어야함
+- 컴포넌트를 기반으로 화면을 효율적으로 재사용/관리할 수 있도록 설계된 프론트엔드 기술
+- 전통적인 DOM을 직접 조작하는 대신, 가상 DOM(Virtual DOM)을 통해 변경된 부분만 최소 비용으로 업데이트 함
+- SPA 개발을 넘어 next.js같은 프레임워크와 함께 SSR/CSR/SSG/ISR 등 다양한 렌더링 전략을 지원하는 기술
+
+SPA(Single Page Application)
+- 하나의 HTML 페이지에서 모든 화면 전환을 처리하는 웹 애플리케이션 방식
+- 기존의 MPA(Multi Page Application)처럼 페이지 이동 때마다 서버에서 HTML을 재요청하지 않고 
+  처음 한 번만 HTML, CSS, JS를 받아오고 이후 화면 전환은 자바스크립트가 브라우저 내부에서 렌더링을 변경해 처리
+- 페이지 이동처럼 보이더라도 실제로는 페이지가 다시 로드되지 않는 구조
+
+리액트의 동작원리
+- 리액트는 UI를 컴포넌트 단위로 구성함
+- 화면을 버튼, 카드, 리스트처럼 작은 단위의 컴포넌트로 쪼개어 만들고 
+  각 컴퍼넌트가 자신의 상태와 렌더링 방식을 스스로 관리하도록 함으로 재사용성과 유지보수성을 극대화
+- 상태가 바뀌면 새로운 Virtual DOM을 만들고, 이전 Virtual DOM과 비교 후, 
+  이전 렌더링 때 만들어두었던 Virtual DOM과 어디가 어떻게 달라졌는지 계산
+- 변경된 부분만 실제 DOM에 반영하여 렌더링 비용을 최소화 시킴
+- 함수 Hook을 통해 상태 관리와 렌더링 사이클을 제어할 수 있음
+- 함수형 컴퍼넌트에서 상태를 저장하고, 렌더링 시점 전/후에 실행할 로직을 등록할 수 있게 해주며 
+  언제 어떤 조건에서 다시 렌더링해야 하는지 세밀하게 제어함
+
+
+
+Vite
+- 차세대 프론트엔드 개발을 위한 초고속 빌드 도구
+- 기존 번들(Webpack 등)보다 훨씬 빠르게 개발 서버를 실행하고 파일 변경을 처리할 수 있는 도구
+- 메뉴가 나오는 명령어 : npm create vite@latest 폴더명 --template reate 
+- 명령어 : npm create vite@latest 폴더명 -- --template reate
+
+Hook 함수의 useState
+- 컴퍼넌트 안에서 값을 기억하고 그 값이 바뀌면 화면을 자동으로 다시 그려주는 Reate의 상태 관리 함수
+- 값이 바뀌면 자동으로 화면이 다시 리렌더링됨
+- const [state값, state 바꾸는 함수] = useState(초기값)
+
+Hook 함수의 useRef
+- 리액트 컴포넌트 안에서 값을 기억해두는 상자
+- 값을 바꿔도 리렌더링이 일어나지 않으며 컴포넌트가 다시 랜더링되어도 상자의 값을 계속 재사용할 수 있음
+- const idInput = useRef()
+- console.log(ref.current)
+
+Hook 함수의 useEffect
+- 추가 작업 또는 외부 시스템과의 동기화 작업을 할 때 사용하는 상태 관리 함수
+  useEffect(() => {
+    실행할 작업
+  }, [의존성])   // [의존성] 바뀌면 Effect 다시 실행
+
+  useEffect(() => {
+    바뀔 작업
+    return() => {
+      바뀌기 전 데이터를 반환(이전 작업을 정리할 함수)
+    }
+  }, [의존성])
+
+
+1. 컴포넌트 함수 실행
+2. jsx 생성
+  - 컴포넌트가 처음 화면에 나타날 때(초기 mount)
+3. useEffect 실행
+  - user 설정: user 값
+4. user값이 변경되었을 때(useEffect 재실행)
+컴포넌트가 화면에서 완전히 사라질 때(Unmount, userEffect 재실행)
+
+
+초기 랜더링: user 설정: A
+user 변경: user 바뀌기 전: A, user 설정: B
+user 다시 변경: user 바뀌기전: B, user 설정: C
+컴포넌트 제거: user 바뀌기 전: C
+
+
+React Developer Tools
+- 리액트를 사용하는지 확인할 수 있는 확장 프로그램
+- 컴포넌트 트리 보기
+- Props 확인
+- State 확인
+- Hooks 확인
+- Context 확인
+- 컴포넌트가 다시 렌더링되는 이유 분석 가능
+
+
+            Elements 탭  VS  Component 탭
+
+
+
+확인        실제 HTML DOM       React 컴포넌트
+주요 내용    CSS, HTML..        Props, State, Hooks..
+목적        화면/스타일 분석      React 데이터 흐름 분석
+
+
+useReducer 
+- 상태 변경 종류가 여러 개일 대 상태 변경 규칙을 하나의 함수로 관리하는 Hok 함수
+- 기본 구조:
+  const [state, dispatch] = useReducer(reducer, initialState)
+  dispatch : 상태 변경 요청을 보내는 함수
+  reducer : 상태를 어떤 방식으로 변경할지 정의한 함수
+  initialStatev: 처음 사용할 초기 상태
+
+
+useReducer의 전체 흐름
+  사용자가 버튼 클릭 -> dispatch 실행 -> action 객체 전달 -> reducer
+  새로운 상태 반환 -> React가 상태 저장 -> 컴포넌트 재랜더링
+
+useCallback(hook함수)
+- 함수 자체를 기억하는 Hook
+- React 함수형 컴포넌트는 랜더링 될 때마다 함수 전체가 다시 실행됨
+- 따라서 컴포넌트 내부의 함수도 다시 만들어지게 됨
+
+  function App() {
+    const handleAdd = () => {
+      console.log("추가")
+    }
+  } // App이 다시 랜더링되면 새로운 handleAdd 함수 객체가 만들어짐
+
+=> 이전 handleAdd !== 새로운 handleAdd
+
+useMemo
+- 값을 감싸는 Hook
+- 계산 비용이 실제로 크고, 랜더링이 자주 발생하는 곳에 사용
+- 함수가 아니라 계산된 결과값을 기억
+
+  const 기억된값 = useMemo(() => {
+    return 계산결과
+  }, [의존성])
+  //의존성이 변경될 때 새로 계산, 그렇지 않다면 이전 결과를 기억해서 리턴
+
+
+createContext()
+- 여러 컴포넌트가 함께 사용할 데이터를 저장할 공간 (context)을 만드는 함수
+- context가 없다면 부모가 자식에게 계속 props를 전달해야 함
+- Provider : 데이터를 넣는 역할(속성)
+- useContext() : 데이터를 꺼낼 때 쓰는 함수
+
+createBrowserRouter()
+- URL과 화면 컴포넌트의 연결 규칙을 만드는 함수
+1. 라우팅 규칙 만듦
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Home/>
+    },
+    {
+      path: "/videos",
+      element: <videos/>
+    }
+  ])
+
+2. 라우팅 규칙을 React 어플리케이션에 적용
+  <RouterProvider router={router}/>
+
+
+
+
+  create 만들다
+  Browser
+  Router url을 확인해 어떤 컴퍼넌트를 가질지
+
+
+Tailwind 설치
+- tailwind와 Vite 플러그인 설치
+    npm i tailwindcss @tailwindcss/vite
+- vite.config.js 수정
+    import { defineConfig } from 'vite'
+    import react from '@vitejs/plugin-react'
+추가-> import tailwindcss from "@tailwindcss/vite"
+
+    // https://vite.dev/config/
+    export default defineConfig({
+추가(tailwindcss())-> 
+    plugins: [react(), tailwindcss()],
+    })
+
+- index.css 수정
+  기존 내용 전체 삭제 후 @import "tailwindcss" 추가
+
+
+
+react-icons 라이브러리
+- 설치 : npm i react-icons
